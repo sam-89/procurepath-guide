@@ -3,7 +3,13 @@ import { TriangleAlert } from "lucide-react";
 import { useRef } from "react";
 import { api } from "@/api";
 import type { Source } from "@/api/types";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUi } from "@/features/sessions/ui-store";
 import { formatDate } from "@/lib/format";

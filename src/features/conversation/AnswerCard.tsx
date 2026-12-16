@@ -136,7 +136,8 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
                     <Button
                       type="button"
                       onClick={() => {
-                        if (response.nextAction) startIntake(session.id, response.nextAction.formType);
+                        if (response.nextAction)
+                          startIntake(session.id, response.nextAction.formType);
                       }}
                     >
                       {response.nextAction.label}
@@ -153,7 +154,10 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
               {response.kind === "refusal" ? (
                 <ShieldX aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-danger" />
               ) : (
-                <SearchX aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+                <SearchX
+                  aria-hidden="true"
+                  className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+                />
               )}
               <div className="min-w-0">
                 <h3 className="text-[15px] font-semibold">
@@ -269,5 +273,8 @@ function FeedbackButton({
 }
 
 function plainText(markdown: string): string {
-  return markdown.replace(/[*_#>`]/g, "").replace(/\n+/g, " ").trim();
+  return markdown
+    .replace(/[*_#>`]/g, "")
+    .replace(/\n+/g, " ")
+    .trim();
 }

@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useMutationState } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
@@ -83,6 +83,7 @@ function Conversation({ session }: { session: Session }) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const ask = useMutation({
+    mutationKey: ["ask", sessionId],
     mutationFn: ({ question, scenario }: AskVariables) =>
       api.askQuestion({ sessionId, question, ...(scenario ? { scenario } : {}) }),
     onSuccess: (response, { question }) => {
@@ -91,6 +92,15 @@ function Conversation({ session }: { session: Session }) {
       else announce(response.refusalReason ?? "No certified answer is available.");
     },
   });
+  // Read the request state from the mutation cache, so it stays correct when this
+  // screen is left and reopened while a question is still in flight.
+  const latestAsk = useMutationState({
+    filters: { mutationKey: ["ask", sessionId] },
+    select: (mutation) => mutation.state,
+  }).at(-1);
+  const asking = latestAsk?.status === "pending";
+  const askFailed = latestAsk?.status === "error";
+  const failedVariables = askFailed ? (latestAsk.variables as AskVariables | undefined) : undefined;
   const { mutate } = ask;
 
   const send = useCallback(
@@ -138,7 +148,8 @@ function Conversation({ session }: { session: Session }) {
 
   const initialIds = useRef(new Set(session.messages.map((message) => message.id)));
   const summary = contextSummary(session);
-  const offline = ask.error instanceof ApiError && ask.error.code === "offline";
+  const offline =
+    askFailed && latestAsk.error instanceof ApiError && latestAsk.error.code === "offline";
 
   return (
     <div className="flex h-full min-h-0">
@@ -155,15 +166,13 @@ function Conversation({ session }: { session: Session }) {
           >
             <Copy aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
             <span>
-              This session is open in another tab. Changes made there appear here automatically.
-              Use one tab to avoid confusion.
+              This session is open in another tab. Changes made there appear here automatically. Use
+              one tab to avoid confusion.
             </span>
           </p>
         ) : null}
 
-        {intake ? (
-          <IntakeStepper intake={intake} onPause={() => pauseSession(sessionId)} />
-        ) : null}
+        {intake ? <IntakeStepper intake={intake} onPause={() => pauseSession(sessionId)} /> : null}
 
         <div
           ref={scroller}
@@ -174,7 +183,7 @@ function Conversation({ session }: { session: Session }) {
           className="min-h-0 flex-1 overflow-y-auto"
         >
           <div ref={content} className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-6 sm:px-6">
-            {session.messages.length === 0 && !ask.isPending ? (
+            {session.messages.length === 0 && !asking ? (
               <p className="py-16 text-center text-sm text-muted-foreground">
                 Ask a procurement or finance question to get started.
               </p>
@@ -199,13 +208,16 @@ function Conversation({ session }: { session: Session }) {
             ))}
 
             {session.status === "paused" && intake ? (
-              <p role="status" className="rounded-md border bg-surface p-3 text-sm text-muted-foreground">
+              <p
+                role="status"
+                className="rounded-md border bg-surface p-3 text-sm text-muted-foreground"
+              >
                 Saved. This request is paused at step {intake.stepIndex + 1}. Answer the question
                 above to continue, or come back later from the home screen.
               </p>
             ) : null}
 
-            {ask.isPending ? (
+            {asking ? (
               <div
                 role="status"
                 className="flex items-center gap-3 rounded-lg border bg-card px-4 py-3 text-sm text-muted-foreground"
@@ -223,7 +235,7 @@ function Conversation({ session }: { session: Session }) {
               </div>
             ) : null}
 
-            {ask.isError ? (
+            {askFailed ? (
               <div
                 role="alert"
                 className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger-border bg-danger-subtle px-4 py-3 text-sm"
@@ -232,7 +244,10 @@ function Conversation({ session }: { session: Session }) {
                   {offline ? (
                     <WifiOff aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" />
                   ) : (
-                    <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-danger" />
+                    <TriangleAlert
+                      aria-hidden="true"
+                      className="mt-0.5 size-4 shrink-0 text-danger"
+                    />
                   )}
                   <span>
                     {offline
@@ -244,7 +259,7 @@ function Conversation({ session }: { session: Session }) {
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => ask.variables && mutate(ask.variables)}
+                  onClick={() => failedVariables && mutate(failedVariables)}
                 >
                   <RotateCw aria-hidden="true" />
                   Try again
@@ -269,7 +284,7 @@ function Conversation({ session }: { session: Session }) {
             ) : null}
             <Composer
               onSubmit={handleComposer}
-              disabled={ask.isPending}
+              disabled={asking}
               label={currentStep ? currentStep.question : "Ask a question"}
               placeholder={currentStep ? currentStep.placeholder : "Ask a follow-up question"}
             />
@@ -290,7 +305,9 @@ function Conversation({ session }: { session: Session }) {
           <DrawerContent className="max-h-[88dvh]">
             <DrawerHeader className="sr-only">
               <DrawerTitle>Context</DrawerTitle>
-              <DrawerDescription>Sources, checklist and form for this conversation.</DrawerDescription>
+              <DrawerDescription>
+                Sources, checklist and form for this conversation.
+              </DrawerDescription>
             </DrawerHeader>
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
               <ContextPanel session={session} />
@@ -384,8 +401,9 @@ function MessageView({
             Handed to a person
           </p>
           <p className="mt-2 text-[15px] leading-6">
-            Reference <span className="font-semibold tabular-nums">{message.escalation.caseRef}</span>{" "}
-            is with {message.escalation.queue}. Expected response:{" "}
+            Reference{" "}
+            <span className="font-semibold tabular-nums">{message.escalation.caseRef}</span> is with{" "}
+            {message.escalation.queue}. Expected response:{" "}
             {message.escalation.expectedResponse.toLowerCase()}.
           </p>
         </article>

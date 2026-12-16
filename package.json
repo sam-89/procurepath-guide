@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "magenta-assistant-demo",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "overrides": {
     "rolldown": "1.2.1",

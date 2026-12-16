@@ -8,11 +8,7 @@ import type {
 } from "@/api/types";
 
 export type SessionStatus =
-  | "active"
-  | "paused"
-  | "confirmation_pending"
-  | "submitted"
-  | "escalated";
+  "active" | "paused" | "confirmation_pending" | "submitted" | "escalated";
 
 interface Base {
   id: string;

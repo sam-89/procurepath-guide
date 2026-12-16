@@ -39,7 +39,11 @@ export function IntakeStepper({ intake, onPause }: { intake: IntakeState; onPaus
                       !done && !active && "text-muted-foreground",
                     )}
                   >
-                    {done ? <Check aria-hidden="true" className="size-3" strokeWidth={3} /> : index + 1}
+                    {done ? (
+                      <Check aria-hidden="true" className="size-3" strokeWidth={3} />
+                    ) : (
+                      index + 1
+                    )}
                     <span className={cn(active ? "inline" : "hidden md:inline")}>{step.title}</span>
                     <span className="sr-only">
                       {done ? " (done)" : active ? " (current step)" : " (to do)"}

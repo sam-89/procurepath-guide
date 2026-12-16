@@ -15,14 +15,7 @@ import { sources } from "./sources";
  */
 
 export type FixtureId =
-  | "travel"
-  | "invoice"
-  | "vendor"
-  | "dispute"
-  | "nspr"
-  | "po"
-  | "routing"
-  | "unknown";
+  "travel" | "invoice" | "vendor" | "dispute" | "nspr" | "po" | "routing" | "unknown";
 
 const DOMAIN = "Source-to-Pay";
 
@@ -217,12 +210,15 @@ export const scenarioFixture: Record<ScenarioId, Exclude<FixtureId, "unknown">> 
 };
 
 const matchers: ReadonlyArray<readonly [FixtureId, RegExp]> = [
-  ["nspr", /nspr|non[- ]standard|outside the normal|without a (po|purchase order)|one[- ]time payment/i],
+  [
+    "nspr",
+    /nspr|non[- ]standard|outside the normal|without a (po|purchase order)|one[- ]time payment/i,
+  ],
   ["dispute", /dispute|duplicate|overpa(id|yment)|chargeback/i],
   ["po", /purchase order|\bpo\b|requisition/i],
+  ["invoice", /invoice|paid|payment status|remittance/i],
   ["vendor", /vendor|supplier|onboard/i],
   ["travel", /travel|expense|meal|hotel|per diem|receipt|trip/i],
-  ["invoice", /invoice|paid|payment status|remittance/i],
   ["routing", /which (msc )?team|who (do i|should i)|where do i|route|msc|handles/i],
 ];
 

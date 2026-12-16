@@ -36,7 +36,9 @@ interface SessionsState {
   resetAll: () => void;
   insertSession: (session: Session) => void;
   createSession: (options?: CreateOptions) => string;
-  takePendingQuestion: (sessionId: string) => { question: string; scenario: ScenarioId | null } | null;
+  takePendingQuestion: (
+    sessionId: string,
+  ) => { question: string; scenario: ScenarioId | null } | null;
   addUserMessage: (sessionId: string, text: string) => void;
   addAnswer: (sessionId: string, question: string, response: AskResponse) => string;
   setFeedback: (sessionId: string, messageId: string, feedback: "helpful" | "not_helpful") => void;
@@ -107,7 +109,9 @@ export const useSessions = create<SessionsState>()(
           const at = now();
           const session: Session = {
             id,
-            title: options.title ?? (options.question ? titleFrom(options.question) : "New conversation"),
+            title:
+              options.title ??
+              (options.question ? titleFrom(options.question) : "New conversation"),
             serviceId: options.serviceId ?? null,
             status: "active",
             createdAt: at,
@@ -146,7 +150,15 @@ export const useSessions = create<SessionsState>()(
             serviceId: session.serviceId ?? response.route.serviceId,
             messages: [
               ...session.messages,
-              { id, role: "assistant", kind: "answer", question, response, feedback: null, at: now() },
+              {
+                id,
+                role: "assistant",
+                kind: "answer",
+                question,
+                response,
+                feedback: null,
+                at: now(),
+              },
             ],
           }));
           return id;
@@ -179,7 +191,14 @@ export const useSessions = create<SessionsState>()(
               intake: { formType, stepIndex: 0, answers: {}, completed: false },
               messages: [
                 ...session.messages,
-                { id: newId(), role: "assistant", kind: "intake", formType, stepId: first.id, at: now() },
+                {
+                  id: newId(),
+                  role: "assistant",
+                  kind: "intake",
+                  formType,
+                  stepId: first.id,
+                  at: now(),
+                },
               ],
             };
           }),
@@ -228,7 +247,13 @@ export const useSessions = create<SessionsState>()(
               },
               messages: [
                 ...messages,
-                { id: newId(), role: "assistant", kind: "review", formType: intake.formType, at: now() },
+                {
+                  id: newId(),
+                  role: "assistant",
+                  kind: "review",
+                  formType: intake.formType,
+                  at: now(),
+                },
               ],
             };
           }),

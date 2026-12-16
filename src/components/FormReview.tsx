@@ -1,5 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleAlert, CircleCheck, LoaderCircle, RotateCw, Send, TriangleAlert } from "lucide-react";
+import {
+  CircleAlert,
+  CircleCheck,
+  LoaderCircle,
+  RotateCw,
+  Send,
+  TriangleAlert,
+} from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { useForm, type Resolver, type UseFormRegisterReturn } from "react-hook-form";
 import type { Ticket } from "@/api/types";
@@ -116,8 +123,8 @@ export function FormReview({
           Review and confirm
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Nothing is submitted until you confirm. Fields were filled from this conversation and
-          your profile (sample). Edit anything that is wrong.
+          Nothing is submitted until you confirm. Fields were filled from this conversation and your
+          profile (sample). Edit anything that is wrong.
         </p>
         <p
           role="status"
@@ -154,14 +161,17 @@ export function FormReview({
         {phase === "failed" ? (
           <div
             role="alert"
-            className={cn("flex items-start gap-3 rounded-md border p-3 text-sm", toneClasses.danger)}
+            className={cn(
+              "flex items-start gap-3 rounded-md border p-3 text-sm",
+              toneClasses.danger,
+            )}
           >
             <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             <div className="text-foreground">
               <p className="font-semibold">Submission didn't go through</p>
               <p className="mt-1">
-                {errorMessage ?? "The request could not be sent."} Your draft is saved. Trying
-                again uses the same request ID, so it cannot create a duplicate ticket.
+                {errorMessage ?? "The request could not be sent."} Your draft is saved. Trying again
+                uses the same request ID, so it cannot create a duplicate ticket.
               </p>
             </div>
           </div>
@@ -256,7 +266,9 @@ function FieldRow({ id, field, check, inputProps }: FieldRowProps) {
         {invalid
           ? check.message
           : (field.help ??
-            (field.origin === "conversation" ? "From this conversation" : "From your profile (sample)"))}
+            (field.origin === "conversation"
+              ? "From this conversation"
+              : "From your profile (sample)"))}
       </p>
     </div>
   );
@@ -307,9 +319,7 @@ function Submitted({
         </dl>
       </section>
 
-      <p className="text-xs text-muted-foreground">
-        MSC reviews every request. {NO_APPROVAL_NOTE}
-      </p>
+      <p className="text-xs text-muted-foreground">MSC reviews every request. {NO_APPROVAL_NOTE}</p>
     </div>
   );
 }

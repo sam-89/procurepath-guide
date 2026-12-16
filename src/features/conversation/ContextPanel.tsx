@@ -61,9 +61,10 @@ export function ContextPanel({ session }: { session: Session }) {
   const defaultView = views[0];
   // The panel follows the conversation state; a manual choice lasts until the state changes.
   const [choice, setChoice] = useState<{ view: View; forDefault: View | undefined } | null>(null);
-  const view = choice && choice.forDefault === defaultView && views.includes(choice.view)
-    ? choice.view
-    : defaultView;
+  const view =
+    choice && choice.forDefault === defaultView && views.includes(choice.view)
+      ? choice.view
+      : defaultView;
 
   if (!view) {
     return (
@@ -160,7 +161,10 @@ function SourceList({ sources }: { sources: Source[] }) {
                   <CertificationBadge status={source.certificationStatus} />
                 </span>
               </span>
-              <ChevronRight aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <ChevronRight
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+              />
             </button>
           </li>
         ))}

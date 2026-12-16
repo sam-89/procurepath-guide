@@ -11,7 +11,7 @@ import { handlers } from "./handlers";
  */
 let workerReady: Promise<boolean> | null = null;
 
-function useWorker(): boolean {
+function workerModeEnabled(): boolean {
   return import.meta.env["VITE_MSW_MODE"] === "worker" && typeof window !== "undefined";
 }
 
@@ -26,7 +26,7 @@ async function ensureWorker(): Promise<boolean> {
 }
 
 export async function mockFetch(input: string, init?: RequestInit): Promise<Response> {
-  if (useWorker() && (await ensureWorker())) {
+  if (workerModeEnabled() && (await ensureWorker())) {
     return fetch(input, init);
   }
   const origin = typeof window === "undefined" ? "http://localhost" : window.location.origin;
