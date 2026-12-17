@@ -1,5 +1,5 @@
 import { ClientOnly, Link, useRouterState } from "@tanstack/react-router";
-import { FlaskConical, Menu, WifiOff } from "lucide-react";
+import { FlaskConical, Menu, Play, WifiOff } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { SourceDrawer } from "@/components/SourceDrawer";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -45,8 +45,8 @@ function ClientServices() {
           className="flex items-center justify-center gap-2 border-b border-warning-border bg-warning-subtle px-4 py-2 text-sm"
         >
           <WifiOff aria-hidden="true" className="size-4 shrink-0 text-warning" />
-          You're offline. Drafts stay saved in this browser. New questions will send when you
-          reconnect and try again.
+          You're offline. Demo conversations still work locally with sample data, and sessions and
+          drafts stay in this browser.
         </p>
       )}
       <div aria-live="polite" role="log" aria-label="Assistant updates" className="sr-only">
@@ -61,6 +61,7 @@ function ClientServices() {
 export function AppShell({ children }: { children: ReactNode }) {
   const [railOpen, setRailOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const setDemoPanelOpen = useUi((state) => state.setDemoPanelOpen);
   const isWelcome = pathname === "/";
 
   useEffect(() => setRailOpen(false), [pathname]);
@@ -74,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <header
-        className={`flex shrink-0 items-center justify-between gap-2 border-b bg-card ${isWelcome ? "h-20 px-5 sm:px-8 lg:px-12" : "h-14 px-2 sm:px-4"}`}
+        className={`flex shrink-0 items-center justify-between gap-2 border-b bg-card ${isWelcome ? "h-20 px-3 sm:px-8 lg:px-12" : "h-14 px-2 sm:px-4"}`}
       >
         <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           {!isWelcome && (
@@ -89,7 +90,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Menu aria-hidden="true" />
             </Button>
           )}
-          <Link to="/" className="flex min-w-0 items-baseline gap-2 rounded-sm px-1">
+          <Link to="/" className="flex min-w-0 items-center gap-2 rounded-sm px-1">
+            <span
+              aria-hidden="true"
+              className="hidden size-7 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-xs font-bold text-brand-text sm:flex"
+            >
+              M
+            </span>
             <span className="text-sm font-semibold tracking-[0.03em] sm:text-[15px] sm:tracking-[0.08em]">
               M.A.G.E.N.T.A.
             </span>
@@ -125,9 +132,22 @@ export function AppShell({ children }: { children: ReactNode }) {
               Home
             </Link>
           )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="px-2 sm:px-3"
+            aria-label="Explore demo scenarios"
+            onClick={() => setDemoPanelOpen(true)}
+          >
+            <Play aria-hidden="true" />
+            <span className="hidden sm:inline">Explore demos</span>
+          </Button>
           <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap text-muted-foreground sm:px-2 sm:text-xs">
             <FlaskConical aria-hidden="true" className="size-3.5 shrink-0" />
-            Demo – sample data
+            <span>
+              Demo<span className="hidden sm:inline"> – sample data</span>
+            </span>
           </span>
           <ThemeToggle />
         </div>

@@ -5,7 +5,8 @@ finance (Source-to-Pay) questions. It is built for a stakeholder walkthrough. It
 **not** a production build.
 
 - All data is mock and labeled "(sample)". No real systems, people, SOP numbers or policies.
-- No real network calls. The backend is mocked behind a typed API client.
+- Assistant answers, requests, tickets, escalations and status checks are simulated in the
+  browser with sample data. No backend or live business systems are connected.
 - No logos or trademarked assets. The magenta accent is a placeholder theme:
   **brand usage needs confirmation before any customer-facing demo.**
 - Sessions are stored in the browser (localStorage) for the demo only.
@@ -39,7 +40,8 @@ bun run test:e2e                  # in another (BASE_URL defaults to http://loca
 
 ## Switching scenarios
 
-Press **Alt + Shift + D** anywhere in the app to open the hidden demo controls.
+Choose **Explore demos** in the app header, or press **Alt + Shift + D**, to open the demo
+scenario controls. Each scenario runs locally with sample data.
 
 | #   | Scenario               | What it shows                                                           |
 | --- | ---------------------- | ----------------------------------------------------------------------- |
