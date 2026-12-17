@@ -13,7 +13,6 @@ import {
   Plane,
   Receipt,
   ShieldCheck,
-  UserRound,
 } from "lucide-react";
 
 const services = [
@@ -60,34 +59,34 @@ export function WelcomePage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <section
           aria-labelledby="welcome-title"
-          className="grid items-center gap-12 border-b py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24"
+          className="grid items-center gap-12 border-b py-14 sm:py-20 lg:grid-cols-[1fr_0.95fr] lg:gap-20 lg:py-24"
         >
           <div>
-            <p className="mb-6 flex items-center gap-3 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              <span className="h-px w-8 bg-primary" aria-hidden="true" />
-              Your MSC AI Assistant
+            <p className="mb-8 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+              <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+              The MSC assistant <span aria-hidden="true">/</span> Source-to-Pay
             </p>
             <h1
               id="welcome-title"
-              className="max-w-xl text-4xl leading-[1.12] font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]"
+              className="max-w-xl text-[2.75rem] leading-[1.04] font-semibold tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]"
             >
               Less searching.
               <br />
-              More clarity.
+              <span className="font-serif font-normal tracking-[-0.045em] italic">More clarity.</span>
               <br />
-              <span className="text-brand-text">A better next step.</span>
+              A better next step.
             </h1>
-            <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">
-              Meet M.A.G.E.N.T.A. Your starting point for procurement and finance guidance — from a
-              first question to a request ready for review.
+            <p className="mt-7 max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              Procurement and finance guidance, without the guesswork. Ask a question, find your
+              bearings, and take the next step with confidence.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link
                 to="/assistant"
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="group inline-flex min-h-12 items-center justify-center gap-6 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Open the assistant
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <a
                 href="#how-it-works"
@@ -97,54 +96,65 @@ export function WelcomePage() {
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </div>
-            <p className="mt-5 text-xs leading-5 text-muted-foreground">
-              Wave 1 demo. Explore with sample data only.
+            <p className="mt-7 flex items-center gap-2 text-xs leading-5 text-muted-foreground">
+              <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+              Demo experience · Sample data, no live systems
             </p>
           </div>
-          <div className="rounded-xl border bg-surface p-4 sm:p-6">
-            <div className="mb-5 flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-                From question to next step
+          <div className="relative overflow-hidden rounded-xl border bg-surface p-4 sm:p-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full border-[32px] border-primary/5"
+            />
+            <div className="relative mb-5 flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                A clearer path forward
               </p>
-              <span className="rounded border bg-card px-2 py-1 text-[11px] text-muted-foreground">
-                Illustrative preview
+              <span className="text-xs text-muted-foreground">
+                01 <span aria-hidden="true">/</span> 03
               </span>
             </div>
-            <div className="rounded-lg border bg-card p-5 sm:p-6">
-              <p className="text-xs font-medium text-muted-foreground">You</p>
-              <p className="mt-2 text-[15px] font-medium leading-6">
-                I need to create a purchase order.
-                <br />
-                Where do I start?
-              </p>
-              <div className="my-5 border-t" />
-              <p className="text-xs font-semibold tracking-wider">M.A.G.E.N.T.A.</p>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Let’s prepare your request together. I’ll guide you through the details, one step at
-                a time.
-              </p>
-              <div className="mt-5 space-y-3 rounded-md bg-surface p-4">
-                {[
-                  "Understand what’s required",
-                  "Prepare the request details",
-                  "Review before you submit",
-                ].map((text, index) => (
-                  <div key={text} className="flex items-center gap-3 text-sm">
-                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border bg-card text-[10px] text-muted-foreground">
-                      {index + 1}
-                    </span>
-                    {text}
-                  </div>
-                ))}
+            <div className="relative overflow-hidden rounded-lg border bg-card shadow-sm">
+              <div className="flex items-center justify-between gap-3 border-b px-5 py-4 sm:px-6">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-7 items-center justify-center rounded-md bg-brand-subtle text-xs font-bold text-brand-text">
+                    M
+                  </span>
+                  <span className="text-xs font-semibold">M.A.G.E.N.T.A.</span>
+                </div>
+                <span className="text-xs text-muted-foreground">Illustrative preview</span>
               </div>
-              <p className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
-                <UserRound className="size-4 shrink-0" aria-hidden="true" />
-                You confirm. MSC reviews. People decide.
-              </p>
+              <div className="p-5 sm:p-6">
+                <p className="text-xs font-medium text-muted-foreground">Your question</p>
+                <p className="mt-2 text-base font-medium leading-6">
+                  I need to create a purchase order. Where do I start?
+                </p>
+                <div className="mt-6 border-l-2 border-primary pl-4">
+                  <p className="text-xs font-semibold text-brand-text">A good place to start</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    Let’s prepare your request together. We’ll work through the details, one step at
+                    a time.
+                  </p>
+                </div>
+                <div className="mt-6 border-t pt-4">
+                  {[
+                    "Understand what’s required",
+                    "Prepare the request details",
+                    "Review before you submit",
+                  ].map((text, index) => (
+                    <div key={text} className="flex items-center gap-3 py-2 text-sm">
+                      <span className="w-6 shrink-0 font-mono text-xs text-muted-foreground">
+                        0{index + 1}
+                      </span>
+                      {text}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-            <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-              <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-              Designed around certified knowledge and human review.
+            <p className="relative mt-5 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+              <span>Guidance with context.</span>
+              <span>Always reviewed by you.</span>
             </p>
           </div>
         </section>
@@ -170,18 +180,23 @@ export function WelcomePage() {
               Guidance for everyday Source-to-Pay questions, all in one place.
             </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ name, description, icon: Icon }) => (
+          <div className="grid overflow-hidden rounded-lg border bg-card sm:grid-cols-2 lg:grid-cols-3">
+            {services.map(({ name, description, icon: Icon }, index) => (
               <Link
                 key={name}
                 to="/assistant"
-                className="group rounded-lg border bg-card p-5 transition-colors hover:bg-accent"
+                className="group relative border-b p-6 transition-colors last:border-b-0 hover:bg-accent sm:even:border-l lg:border-b-0 lg:even:border-l-0 lg:[&:not(:nth-child(3n+1))]:border-l lg:[&:nth-child(-n+3)]:border-b"
               >
                 <div className="flex items-start justify-between">
-                  <Icon className="size-5 text-muted-foreground" aria-hidden="true" />
-                  <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <span className="flex size-10 items-center justify-center rounded-md bg-surface text-brand-text">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
                 </div>
-                <h3 className="mt-5 text-sm font-semibold">{name}</h3>
+                <h3 className="mt-6 flex items-center justify-between gap-2 text-sm font-semibold">
+                  {name}
+                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
               </Link>
             ))}
