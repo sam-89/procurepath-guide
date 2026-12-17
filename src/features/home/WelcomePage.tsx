@@ -62,13 +62,13 @@ export function WelcomePage() {
           className="grid items-center gap-12 border-b py-14 sm:py-20 lg:grid-cols-[1fr_0.95fr] lg:gap-20 lg:py-24"
         >
           <div>
-            <p className="mb-8 flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="mb-8 flex items-center gap-2 text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:gap-3 sm:text-xs sm:tracking-[0.14em]">
               <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
               The MSC assistant <span aria-hidden="true">/</span> Source-to-Pay
             </p>
             <h1
               id="welcome-title"
-              className="max-w-xl text-[2.75rem] leading-[1.04] font-semibold tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]"
+              className="max-w-xl text-[2rem] leading-[1.06] font-semibold tracking-[-0.05em] min-[380px]:text-[2.5rem] sm:text-[3.25rem] lg:text-[3.5rem]"
             >
               Less searching.
               <br />
@@ -115,7 +115,7 @@ export function WelcomePage() {
                 A clearer path forward
               </p>
               <span className="text-xs text-muted-foreground">
-                01 <span aria-hidden="true">/</span> 03
+                Example <span aria-hidden="true">/</span> PO
               </span>
             </div>
             <div className="relative overflow-hidden rounded-lg border bg-card shadow-sm">
@@ -189,13 +189,15 @@ export function WelcomePage() {
               <Link
                 key={name}
                 to="/assistant"
-                className="group relative border-b p-6 transition-colors last:border-b-0 hover:bg-accent sm:even:border-l lg:border-b-0 lg:even:border-l-0 lg:[&:not(:nth-child(3n+1))]:border-l lg:[&:nth-child(-n+3)]:border-b"
+                className="group relative border-b p-6 transition-colors last:border-b-0 hover:bg-accent sm:even:border-l sm:[&:nth-last-child(-n+2)]:border-b-0 lg:even:border-l-0 lg:[&:not(:nth-child(3n+1))]:border-l lg:[&:nth-child(-n+3)]:border-b"
               >
                 <div className="flex items-start justify-between">
                   <span className="flex size-10 items-center justify-center rounded-md bg-surface text-brand-text">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+                  <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">
+                    0{index + 1}
+                  </span>
                 </div>
                 <h3 className="mt-6 flex items-center justify-between gap-2 text-sm font-semibold">
                   {name}

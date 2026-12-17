@@ -3,6 +3,19 @@ import { expect, test } from "@playwright/test";
 
 const panelName = "Context: sources, checklist and form";
 
+test("welcome and assistant controls remain usable on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  await expect(page.getByRole("log", { name: "Assistant updates" })).toBeVisible();
+  await page.getByRole("button", { name: "Explore demo scenarios" }).click();
+  await expect(page.getByRole("dialog", { name: "Demo controls" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "Open the assistant", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "What do you need help with?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open conversations" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test("certified answer, guided NSPR intake, confirmation and mock ticket", async ({ page }) => {
   await page.goto("/");
   await expect(

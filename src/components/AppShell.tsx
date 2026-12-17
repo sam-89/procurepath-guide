@@ -75,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <header
-        className={`flex shrink-0 items-center justify-between gap-2 border-b bg-card ${isWelcome ? "h-20 px-5 sm:px-8 lg:px-12" : "h-14 px-2 sm:px-4"}`}
+        className={`flex shrink-0 items-center justify-between gap-2 border-b bg-card ${isWelcome ? "h-20 px-3 sm:px-8 lg:px-12" : "h-14 px-2 sm:px-4"}`}
       >
         <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           {!isWelcome && (
@@ -136,6 +136,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             type="button"
             variant="ghost"
             size="sm"
+            className="px-2 sm:px-3"
             aria-label="Explore demo scenarios"
             onClick={() => setDemoPanelOpen(true)}
           >
@@ -144,7 +145,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Button>
           <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap text-muted-foreground sm:px-2 sm:text-xs">
             <FlaskConical aria-hidden="true" className="size-3.5 shrink-0" />
-            Demo – sample data
+            <span>
+              Demo<span className="hidden sm:inline"> – sample data</span>
+            </span>
           </span>
           <ThemeToggle />
         </div>
