@@ -1,10 +1,9 @@
-import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { PageSkeleton } from "@/components/AppShell";
-import { HomePage } from "@/features/home/HomePage";
+import { createFileRoute } from "@tanstack/react-router";
+import { WelcomePage } from "@/features/home/WelcomePage";
 
 const title = "M.A.G.E.N.T.A. | MSC AI Assistant (demo)";
 const description =
-  "Demo of an enterprise assistant for procurement and finance questions, answered only from certified knowledge. Sample data.";
+  "Meet M.A.G.E.N.T.A., your starting point for procurement and finance guidance. Explore the MSC AI Assistant Wave 1 demo with sample data.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,10 +20,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  // Sessions live in this browser's storage, so the page renders after hydration.
-  return (
-    <ClientOnly fallback={<PageSkeleton />}>
-      <HomePage />
-    </ClientOnly>
-  );
+  return <WelcomePage />;
 }

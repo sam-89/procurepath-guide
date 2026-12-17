@@ -61,6 +61,7 @@ function ClientServices() {
 export function AppShell({ children }: { children: ReactNode }) {
   const [railOpen, setRailOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isWelcome = pathname === "/";
 
   useEffect(() => setRailOpen(false), [pathname]);
 
@@ -72,18 +73,22 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to main content
       </a>
-      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b bg-card px-2 sm:px-4">
+      <header
+        className={`flex shrink-0 items-center justify-between gap-2 border-b bg-card ${isWelcome ? "h-20 px-5 sm:px-8 lg:px-12" : "h-14 px-2 sm:px-4"}`}
+      >
         <div className="flex min-w-0 items-center gap-1 sm:gap-3">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            aria-label="Open conversations"
-            onClick={() => setRailOpen(true)}
-          >
-            <Menu aria-hidden="true" />
-          </Button>
+          {!isWelcome && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              aria-label="Open conversations"
+              onClick={() => setRailOpen(true)}
+            >
+              <Menu aria-hidden="true" />
+            </Button>
+          )}
           <Link to="/" className="flex min-w-0 items-baseline gap-2 rounded-sm px-1">
             <span className="text-sm font-semibold tracking-[0.03em] sm:text-[15px] sm:tracking-[0.08em]">
               M.A.G.E.N.T.A.
@@ -94,6 +99,32 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {isWelcome ? (
+            <nav aria-label="Main navigation" className="mr-4 hidden items-center gap-6 lg:flex">
+              <a
+                href="#capabilities"
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                Capabilities
+              </a>
+              <a
+                href="#how-it-works"
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                How it works
+              </a>
+              <Link to="/assistant" className="text-sm font-semibold hover:text-brand-text">
+                Open assistant
+              </Link>
+            </nav>
+          ) : (
+            <Link
+              to="/"
+              className="mr-2 hidden text-xs text-muted-foreground hover:text-foreground sm:block"
+            >
+              Home
+            </Link>
+          )}
           <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap text-muted-foreground sm:px-2 sm:text-xs">
             <FlaskConical aria-hidden="true" className="size-3.5 shrink-0" />
             Demo – sample data
@@ -107,14 +138,16 @@ export function AppShell({ children }: { children: ReactNode }) {
       </ClientOnly>
 
       <div className="flex min-h-0 flex-1">
-        <aside
-          aria-label="Sessions and history"
-          className="hidden w-72 shrink-0 border-r bg-surface lg:block"
-        >
-          <ClientOnly fallback={<RailSkeleton />}>
-            <SessionRail />
-          </ClientOnly>
-        </aside>
+        {!isWelcome && (
+          <aside
+            aria-label="Sessions and history"
+            className="hidden w-72 shrink-0 border-r bg-surface lg:block"
+          >
+            <ClientOnly fallback={<RailSkeleton />}>
+              <SessionRail />
+            </ClientOnly>
+          </aside>
+        )}
         <main
           id="main"
           tabIndex={-1}

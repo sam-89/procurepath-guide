@@ -5,6 +5,7 @@ Say once, up front: _everything you see is sample data; the badge in the header 
 
 ## 0:00 — Front door (30 s)
 
+- Introduce the branded welcome page, then click **Open the assistant**.
 - Point out the single question box, the six common questions (one per Wave 1 service)
   and the **Resume where you left off** card (a PO request paused at step 3 of 5).
 - Message: one place to ask, and it remembers unfinished work.
@@ -51,7 +52,7 @@ Say once, up front: _everything you see is sample data; the badge in the header 
 
 ## 4:30 — Resume a paused PO (30 s)
 
-- Click the product name to go home. Click **Resume** on the PO card.
+- Click **New conversation** to return to the assistant start screen. Click **Resume** on the PO card.
 - The conversation reopens at **step 3 of 5** with the first two answers and the
   checklist intact. Optionally refresh the page to show it survives.
 - Message: work is never lost between visits.

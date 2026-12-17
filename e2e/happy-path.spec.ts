@@ -5,6 +5,10 @@ const panelName = "Context: sources, checklist and form";
 
 test("certified answer, guided NSPR intake, confirmation and mock ticket", async ({ page }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Less searching. More clarity. A better next step." }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Open the assistant", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What do you need help with?" })).toBeVisible();
   await expect(page.getByText("Demo – sample data")).toBeVisible();
 
@@ -20,7 +24,7 @@ test("certified answer, guided NSPR intake, confirmation and mock ticket", async
   await expect(drawer).toBeHidden();
 
   // Guided NSPR intake.
-  await page.goto("/");
+  await page.goto("/assistant");
   await page.getByRole("button", { name: "I need to pay a vendor outside" }).click();
   await page.getByRole("button", { name: "Start guided NSPR request" }).click();
   await page.getByRole("button", { name: "No", exact: true }).click();

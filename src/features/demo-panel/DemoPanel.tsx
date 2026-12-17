@@ -50,7 +50,7 @@ export function DemoPanel() {
     useSessions.getState().resetAll();
     useUi.getState().openSource(null);
     setOpen(false);
-    await navigate({ to: "/" });
+    await navigate({ to: "/assistant" });
     toast("Demo data reset");
   };
 

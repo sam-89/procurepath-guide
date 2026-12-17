@@ -54,7 +54,8 @@ Press **Alt + Shift + D** anywhere in the app to open the hidden demo controls.
 **Reset demo data** in the same panel clears all sessions and mock tickets and restores
 the seeded history (including the paused PO draft at step 3 of 5).
 
-The six tiles on the home screen and free-typed questions also work: the mock backend
+The homepage introduces the product; **Open the assistant** leads to `/assistant`.
+The six tiles on the assistant start screen and free-typed questions also work: the mock backend
 matches keywords to the same fixtures.
 
 Other things to try: open the same conversation in two tabs (banner), refresh in the
@@ -85,7 +86,7 @@ src/
   api/            typed client: askQuestion, getSource, escalate, savedDraft, saveDraft, submitTicket
   mocks/          MSW handlers, in-page transport, mock DB, fixtures (all "(sample)")
   features/
-    home/         front door: composer, tiles, resume card
+    home/         branded welcome page; assistant composer, tiles, resume card
     conversation/ three-zone conversation view, answer card, context panel
     intake/       guided intake: step indicator, SOP-driven questions (sample definitions)
     form-review/  Zod schemas, review-and-confirm panel
@@ -94,7 +95,7 @@ src/
   components/     CitationChip, CertificationBadge, SourceDrawer, ChecklistPanel,
                   FormReview, StatusPill, EscalationCard, AppShell
   theme/          design tokens (documented); CSS variables live in src/styles.css
-  routes/         "/" and "/c/$sessionId"
+  routes/         "/" (welcome), "/assistant" and "/c/$sessionId"
   test/           unit and component tests
 e2e/              Playwright happy path
 docs/             DEMO_SCRIPT.md, MOCKED.md

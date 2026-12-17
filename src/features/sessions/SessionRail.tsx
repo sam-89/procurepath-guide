@@ -13,7 +13,7 @@ export function SessionRail({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full min-h-0 flex-col">
       <div className="p-3">
         <Link
-          to="/"
+          to="/assistant"
           {...(onNavigate ? { onClick: onNavigate } : {})}
           className="flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-card text-sm font-medium transition-colors hover:bg-accent"
         >

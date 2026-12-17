@@ -64,7 +64,7 @@ function MissingSession() {
         </p>
       </div>
       <Button asChild>
-        <Link to="/">Start a new conversation</Link>
+        <Link to="/assistant">Start a new conversation</Link>
       </Button>
     </div>
   );
