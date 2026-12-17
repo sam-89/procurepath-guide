@@ -72,9 +72,10 @@ export function WelcomePage() {
             >
               Less searching.
               <br />
-              <span className="font-serif font-normal tracking-[-0.045em] italic">More clarity.</span>
-              <br />
-              A better next step.
+              <span className="font-serif font-normal tracking-[-0.045em] italic">
+                More clarity.
+              </span>
+              <br />A better next step.
             </h1>
             <p className="mt-7 max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Procurement and finance guidance, without the guesswork. Ask a question, find your
@@ -86,7 +87,10 @@ export function WelcomePage() {
                 className="group inline-flex min-h-12 items-center justify-center gap-6 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Open the assistant
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
               <a
                 href="#how-it-works"
@@ -195,7 +199,10 @@ export function WelcomePage() {
                 </div>
                 <h3 className="mt-6 flex items-center justify-between gap-2 text-sm font-semibold">
                   {name}
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
               </Link>

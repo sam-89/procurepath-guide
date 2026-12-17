@@ -59,11 +59,15 @@ export function HomePage() {
 
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto flex max-w-4xl flex-col gap-10 px-4 py-10 sm:px-8 sm:py-16">
         <section aria-labelledby="home-title">
+          <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+            <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+            Your starting point
+          </p>
           <h1
             id="home-title"
-            className="text-2xl font-semibold tracking-tight sm:text-[2rem] sm:leading-10"
+            className="text-3xl font-semibold tracking-[-0.04em] sm:text-[2.5rem] sm:leading-tight"
           >
             What do you need help with?
           </h1>
@@ -71,34 +75,39 @@ export function HomePage() {
             Ask a procurement or finance question. Answers come only from certified MSC knowledge
             and always show their source, owner and last review date.
           </p>
-          <div className="mt-6">
+          <div className="mt-7">
             <Composer
               variant="search"
               onSubmit={(text) => start(text)}
               label="Ask a procurement or finance question"
               placeholder="Ask a question"
             />
+            <p className="mt-3 text-xs text-muted-foreground">
+              Ask in your own words, or choose a question below.
+            </p>
           </div>
         </section>
 
         {resumable ? <ResumeCard session={resumable} /> : null}
 
         <section aria-labelledby="common-title">
-          <h2 id="common-title" className="text-sm font-semibold">
-            Common questions
-          </h2>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="flex items-baseline justify-between gap-4 border-b pb-3">
+            <h2 id="common-title" className="text-sm font-semibold">
+              Common questions
+            </h2>
+            <span className="text-xs text-muted-foreground">A few places to begin</span>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {tiles.map(({ serviceId, service, question, icon: Icon }) => (
               <li key={serviceId}>
                 <button
                   type="button"
                   onClick={() => start(question, serviceId)}
-                  className="group flex h-full w-full cursor-pointer items-start gap-3 rounded-lg border bg-card p-4 text-left transition-colors hover:border-input hover:bg-accent"
+                  className="group flex h-full min-h-28 w-full cursor-pointer items-start gap-4 rounded-lg border bg-card p-4 text-left transition-colors hover:border-input hover:bg-accent"
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0 text-muted-foreground"
-                  />
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface text-brand-text">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-medium text-muted-foreground">
                       {service}
@@ -109,7 +118,7 @@ export function HomePage() {
                   </span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5"
+                    className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5"
                   />
                 </button>
               </li>
@@ -134,7 +143,10 @@ function ResumeCard({ session }: { session: Session }) {
   const stepTitle = intake && !intake.completed ? definition?.steps[intake.stepIndex]?.title : null;
 
   return (
-    <section aria-labelledby="resume-title" className="rounded-lg border bg-card p-4 sm:p-5">
+    <section
+      aria-labelledby="resume-title"
+      className="rounded-lg border border-l-[3px] border-l-primary bg-card p-4 sm:p-5"
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div className="min-w-0 flex-1">
           <h2

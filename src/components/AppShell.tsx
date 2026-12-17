@@ -90,7 +90,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Menu aria-hidden="true" />
             </Button>
           )}
-          <Link to="/" className="flex min-w-0 items-baseline gap-2 rounded-sm px-1">
+          <Link to="/" className="flex min-w-0 items-center gap-2 rounded-sm px-1">
+            <span
+              aria-hidden="true"
+              className="hidden size-7 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-xs font-bold text-brand-text sm:flex"
+            >
+              M
+            </span>
             <span className="text-sm font-semibold tracking-[0.03em] sm:text-[15px] sm:tracking-[0.08em]">
               M.A.G.E.N.T.A.
             </span>
