@@ -1,5 +1,5 @@
 import { ClientOnly, Link, useRouterState } from "@tanstack/react-router";
-import { FlaskConical, Menu, WifiOff } from "lucide-react";
+import { FlaskConical, Menu, Play, WifiOff } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { SourceDrawer } from "@/components/SourceDrawer";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -45,8 +45,8 @@ function ClientServices() {
           className="flex items-center justify-center gap-2 border-b border-warning-border bg-warning-subtle px-4 py-2 text-sm"
         >
           <WifiOff aria-hidden="true" className="size-4 shrink-0 text-warning" />
-          You're offline. Drafts stay saved in this browser. New questions will send when you
-          reconnect and try again.
+          You're offline. Demo conversations still work locally with sample data, and sessions and
+          drafts stay in this browser.
         </p>
       )}
       <div aria-live="polite" role="log" aria-label="Assistant updates" className="sr-only">
@@ -125,6 +125,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               Home
             </Link>
           )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label="Explore demo scenarios"
+            onClick={() => useUi.getState().setDemoPanelOpen(true)}
+          >
+            <Play aria-hidden="true" />
+            <span className="hidden sm:inline">Explore demos</span>
+          </Button>
           <span className="inline-flex items-center gap-1 rounded-md border border-input px-1.5 py-1 text-[11px] leading-none font-medium whitespace-nowrap text-muted-foreground sm:px-2 sm:text-xs">
             <FlaskConical aria-hidden="true" className="size-3.5 shrink-0" />
             Demo – sample data

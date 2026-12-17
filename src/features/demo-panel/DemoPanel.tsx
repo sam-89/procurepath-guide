@@ -17,7 +17,7 @@ import { scenarioList, startScenario, type DemoScenarioId } from "./scenarios";
 
 export const DEMO_SHORTCUT_LABEL = "Alt + Shift + D";
 
-/** Hidden presenter panel. Toggled with Alt + Shift + D. */
+/** Presenter controls, available from the app header or Alt + Shift + D. */
 export function DemoPanel() {
   const open = useUi((state) => state.demoPanelOpen);
   const setOpen = useUi((state) => state.setDemoPanelOpen);
@@ -59,8 +59,9 @@ export function DemoPanel() {
         <DialogHeader className="text-left">
           <DialogTitle>Demo controls</DialogTitle>
           <DialogDescription>
-            Presenter only. Each scenario opens a new conversation with sample data. Toggle this
-            panel with <kbd className="font-sans font-medium">{DEMO_SHORTCUT_LABEL}</kbd>.
+            Each scenario opens a simulated conversation using sample data stored in this browser.
+            No backend or live business systems are connected. Toggle this panel with{" "}
+            <kbd className="font-sans font-medium">{DEMO_SHORTCUT_LABEL}</kbd>.
           </DialogDescription>
         </DialogHeader>
         <ol className="flex flex-col gap-1.5">
