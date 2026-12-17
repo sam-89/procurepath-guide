@@ -50,6 +50,10 @@ Press **Alt + Shift + D** anywhere in the app to open the hidden demo controls.
 | 5   | NSPR happy path        | Answer → guided intake → form review → confirm → mock ticket            |
 | 6   | PO with missing fields | Form review with one missing and one invalid field, fixed inline        |
 | 7   | Submission failure     | First submit fails, draft kept, retry returns one ticket (no duplicate) |
+| 8   | Request status         | A submitted request: ask for its status, see progress and next steps    |
+
+You can also ask for a status in any conversation: click **Check status** on a created
+ticket, or type a question such as "What is the status of REQ-DEMO-0001?".
 
 **Reset demo data** in the same panel clears all sessions and mock tickets and restores
 the seeded history (including the paused PO draft at step 3 of 5).

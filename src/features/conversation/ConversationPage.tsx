@@ -6,6 +6,7 @@ import {
   CircleCheck,
   ClipboardCheck,
   Copy,
+  ListChecks,
   MessageSquareOff,
   RotateCw,
   TriangleAlert,
@@ -33,6 +34,7 @@ import { useSessions } from "@/features/sessions/store";
 import type { Message, Session } from "@/features/sessions/types";
 import { useUi } from "@/features/sessions/ui-store";
 import { formatDate } from "@/lib/format";
+import { statusQuestion } from "./status";
 import { AnswerCard } from "./AnswerCard";
 import { Composer } from "./Composer";
 import { ContextPanel, contextSummary } from "./ContextPanel";
@@ -81,15 +83,25 @@ function Conversation({ session }: { session: Session }) {
   const otherTab = useOpenInOtherTab(sessionId);
   const wide = useIsWide();
   const [sheetOpen, setSheetOpen] = useState(false);
+  // Lets the assistant resolve "my request" to the one raised in this conversation.
+  const ticketRef = session.draft?.ticket?.ticketRef;
 
   const ask = useMutation({
     mutationKey: ["ask", sessionId],
     mutationFn: ({ question, scenario }: AskVariables) =>
-      api.askQuestion({ sessionId, question, ...(scenario ? { scenario } : {}) }),
+      api.askQuestion({
+        sessionId,
+        question,
+        ...(scenario ? { scenario } : {}),
+        ...(ticketRef ? { ticketRef } : {}),
+      }),
     onSuccess: (response, { question }) => {
       const id = addAnswer(sessionId, question, response);
       if (response.kind === "answer") setStreaming(id);
-      else announce(response.refusalReason ?? "No certified answer is available.");
+      else if (response.ticketStatus) {
+        const { ticketRef: ref, statusLabel, nextStep } = response.ticketStatus;
+        announce(`${ref}: ${statusLabel}. ${nextStep}`);
+      } else announce(response.refusalReason ?? "No certified answer is available.");
     },
   });
   // Read the request state from the mutation cache, so it stays correct when this
@@ -201,6 +213,7 @@ function Conversation({ session }: { session: Session }) {
                   message={message}
                   isCurrentIntake={Boolean(intake) && message.id === lastIntakeId}
                   onAsk={send}
+                  asking={asking}
                   onAnswerIntake={(text) => answerIntake(sessionId, text)}
                   onOpenPanel={wide ? null : () => setSheetOpen(true)}
                 />
@@ -324,6 +337,7 @@ interface MessageViewProps {
   message: Message;
   isCurrentIntake: boolean;
   onAsk: (question: string) => void;
+  asking: boolean;
   onAnswerIntake: (text: string) => void;
   onOpenPanel: (() => void) | null;
 }
@@ -333,6 +347,7 @@ function MessageView({
   message,
   isCurrentIntake,
   onAsk,
+  asking,
   onAnswerIntake,
   onOpenPanel,
 }: MessageViewProps) {
@@ -391,6 +406,17 @@ function MessageView({
           <p className="mt-2 text-sm text-muted-foreground">
             MSC reviews the request and decides. {NO_APPROVAL_NOTE}
           </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="mt-4"
+            disabled={asking}
+            onClick={() => onAsk(statusQuestion(message.ticket.ticketRef))}
+          >
+            <ListChecks aria-hidden="true" />
+            Check status
+          </Button>
         </article>
       );
     case "escalated":

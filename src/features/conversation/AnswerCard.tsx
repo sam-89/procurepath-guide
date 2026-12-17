@@ -2,6 +2,7 @@ import {
   ArrowRight,
   ChevronRight,
   Clock,
+  Database,
   SearchX,
   ShieldX,
   ThumbsDown,
@@ -13,6 +14,8 @@ import { CertificationBadge } from "@/components/CertificationBadge";
 import { CitationChip } from "@/components/CitationChip";
 import { EscalationCard } from "@/components/EscalationCard";
 import { Markdown } from "@/components/Markdown";
+import { TicketStatusCard } from "@/components/TicketStatusCard";
+import { pillBase, toneClasses } from "@/components/tone";
 import { Button } from "@/components/ui/button";
 import { useSessions } from "@/features/sessions/store";
 import type { Message, Session } from "@/features/sessions/types";
@@ -102,6 +105,12 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
         {response.certificationStatus ? (
           <CertificationBadge status={response.certificationStatus} />
         ) : null}
+        {response.kind === "status" ? (
+          <span className={cn(pillBase, toneClasses.neutral)}>
+            <Database aria-hidden="true" />
+            Request record, not SOP content
+          </span>
+        ) : null}
       </header>
 
       <div className="flex flex-col gap-5 p-4 sm:p-5">
@@ -148,6 +157,29 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
               </>
             ) : null}
           </>
+        ) : response.kind === "status" ? (
+          response.ticketStatus ? (
+            <>
+              <TicketStatusCard status={response.ticketStatus} />
+              <p className="text-xs text-muted-foreground">
+                Read from {response.ticketStatus.system}. Sample data. The assistant reports the
+                status; it cannot change it.
+              </p>
+            </>
+          ) : (
+            <div className="flex items-start gap-3">
+              <SearchX
+                aria-hidden="true"
+                className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+              />
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-semibold">Request not found</h3>
+                <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
+                  {response.refusalReason}
+                </p>
+              </div>
+            </div>
+          )
         ) : (
           <>
             <div className="flex items-start gap-3">
@@ -196,6 +228,15 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
           </>
         )}
 
+        {response.kind === "status" && handoffOpen ? (
+          <EscalationCard
+            sessionId={session.id}
+            defaultSummary={response.handoffSummary ?? `Employee question: "${message.question}"`}
+            reason="user_request"
+            route={routeLabel}
+          />
+        ) : null}
+
         {response.kind === "answer" && handoffOpen ? (
           <EscalationCard
             sessionId={session.id}
@@ -211,7 +252,7 @@ export function AnswerCard({ session, message, onAsk }: AnswerCardProps) {
         ) : null}
       </div>
 
-      {response.kind === "answer" && stream.done ? (
+      {(response.kind === "answer" && stream.done) || response.kind === "status" ? (
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2 sm:px-4">
           <div className="flex items-center gap-1" role="group" aria-label="Was this helpful?">
             <FeedbackButton

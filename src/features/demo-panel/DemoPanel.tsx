@@ -3,7 +3,6 @@ import { RotateCcw } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { api } from "@/api";
-import type { ScenarioId } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { useSessions } from "@/features/sessions/store";
 import { useUi } from "@/features/sessions/ui-store";
-import { scenarioList, startScenario } from "./scenarios";
+import { scenarioList, startScenario, type DemoScenarioId } from "./scenarios";
 
 export const DEMO_SHORTCUT_LABEL = "Alt + Shift + D";
 
@@ -35,7 +34,7 @@ export function DemoPanel() {
     return () => window.removeEventListener("keydown", onKey);
   }, [setOpen]);
 
-  const run = (id: ScenarioId) => {
+  const run = (id: DemoScenarioId) => {
     const sessionId = startScenario(id);
     setOpen(false);
     void navigate({ to: "/c/$sessionId", params: { sessionId } });

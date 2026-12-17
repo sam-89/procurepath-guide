@@ -48,6 +48,8 @@ Say once, up front: _everything you see is sample data; the badge in the header 
 - Tick the review box, click **Confirm and submit for MSC review**.
 - Show the result: **REQ-DEMO-0001**, **MSC review pending**, and the standing note:
   _The assistant does not approve requests or release payments._
+- Click **Check status** on the ticket (or type "What is the status of my request?").
+  The assistant shows the request's current status, progress and what happens next.
 - Message: the user stays in control; people in MSC make the decision.
 
 ## 4:30 — Resume a paused PO (30 s)
@@ -63,4 +65,6 @@ Say once, up front: _everything you see is sample data; the badge in the header 
 - **Alt + Shift + D → Submission failure**: the first submit fails, the draft stays,
   **Retry submission** returns a single ticket.
 - **Alt + Shift + D → Review-due answer**: the amber badge.
+- **Alt + Shift + D → Request status**: a request submitted five days ago that is
+  now **In MSC review**.
 - Open the same conversation in a second tab to show the banner. Toggle dark theme.

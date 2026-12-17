@@ -113,6 +113,71 @@ describe("mock API contract", () => {
   });
 });
 
+describe("request status through conversation", () => {
+  it("reports MSC review pending for a request that was just submitted", async () => {
+    const ticket = await api.submitTicket(ticketRequest("key-status"));
+
+    const response = await api.askQuestion({
+      sessionId: "s",
+      question: `What is the status of ${ticket.ticketRef}?`,
+    });
+
+    expect(response.kind).toBe("status");
+    expect(response.answer).toBeNull();
+    expect(response.route.service).toBe("Request status");
+    expect(response.ticketStatus).toMatchObject({
+      ticketRef: "REQ-DEMO-0001",
+      statusLabel: "MSC review pending",
+      createdAt: ticket.createdAt,
+    });
+    expect(response.ticketStatus?.steps.map((step) => step.state)).toEqual([
+      "done",
+      "current",
+      "upcoming",
+      "upcoming",
+    ]);
+  });
+
+  it("resolves 'my request' to the request raised in the conversation", async () => {
+    const ticket = await api.submitTicket(ticketRequest("key-mine"));
+
+    const response = await api.askQuestion({
+      sessionId: "s",
+      question: "Any update on my request?",
+      ticketRef: ticket.ticketRef,
+    });
+
+    expect(response.ticketStatus?.ticketRef).toBe(ticket.ticketRef);
+  });
+
+  it("shows the sample request as in MSC review", async () => {
+    const response = await api.askQuestion({
+      sessionId: "s",
+      question: "where is req-sample-0042",
+    });
+
+    expect(response.ticketStatus?.statusLabel).toBe("In MSC review");
+    expect(response.ticketStatus?.assignedTo).toContain("(sample)");
+  });
+
+  it("does not invent a status for an unknown reference or a missing one", async () => {
+    const unknown = await api.askQuestion({
+      sessionId: "s",
+      question: "What is the status of REQ-DEMO-0999?",
+    });
+    const noReference = await api.askQuestion({
+      sessionId: "s",
+      question: "What is the status of my request?",
+    });
+
+    expect(unknown.kind).toBe("status");
+    expect(unknown.ticketStatus).toBeNull();
+    expect(unknown.refusalReason).toContain("REQ-DEMO-0999");
+    expect(noReference.ticketStatus).toBeNull();
+    expect(noReference.refusalReason).toContain("reference");
+  });
+});
+
 describe("intent matching for the home tiles", () => {
   it.each([
     ["I need to pay a vendor outside the normal PO process", "NSPR"],

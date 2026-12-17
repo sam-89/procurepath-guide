@@ -1,7 +1,14 @@
-import type { FormType, ScenarioId, Ticket } from "@/api/types";
+import type { FormType, ScenarioId } from "@/api/types";
 import { assembleValues, formDefinitions } from "@/features/intake/definitions";
 import { newId } from "@/lib/format";
 import { buildResponse, seedQuestions, type FixtureId } from "@/mocks/fixtures/scenarios";
+import {
+  buildStatusResponse,
+  buildTicketStatus,
+  sampleSubmittedTicket,
+  SAMPLE_TICKET_AGE_MS,
+  statusQuestion,
+} from "@/mocks/fixtures/tickets";
 import type { Message, Session } from "./types";
 
 /** SAMPLE sessions so the demo opens with believable history. */
@@ -99,6 +106,48 @@ export function readyForReview(
   };
 }
 
+/**
+ * A submitted NSPR with its mock ticket. With `withStatusCheck`, the history also
+ * shows the employee asking for the request's status a day later.
+ */
+export function submittedNspr(now: number, withStatusCheck: boolean): Session {
+  const submittedAt = now - SAMPLE_TICKET_AGE_MS;
+  const ticket = sampleSubmittedTicket(submittedAt);
+  const base = readyForReview("nspr", sampleAnswers.nspr, null, submittedAt);
+  const question = statusQuestion(ticket.ticketRef);
+  const askedAt = submittedAt + DAY + HOUR;
+  const statusCheck: Message[] = withStatusCheck
+    ? [
+        { id: newId(), role: "user", kind: "user", text: question, at: iso(askedAt) },
+        {
+          id: newId(),
+          role: "assistant",
+          kind: "answer",
+          question,
+          response: buildStatusResponse(
+            "seed-status",
+            question,
+            ticket.ticketRef,
+            buildTicketStatus(ticket, "in_review"),
+          ),
+          feedback: null,
+          at: iso(askedAt + 3000),
+        },
+      ]
+    : [];
+  return {
+    ...base,
+    title: "NSPR request",
+    status: "submitted",
+    messages: [
+      ...base.messages,
+      { id: newId(), role: "assistant", kind: "ticket", ticket, at: iso(submittedAt + 60_000) },
+      ...statusCheck,
+    ],
+    draft: base.draft ? { ...base.draft, ticket, attempts: 1 } : null,
+  };
+}
+
 export function buildSeedSessions(now: number): Session[] {
   const poAt = now - 2 * DAY;
   const pausedPo: Session = {
@@ -163,27 +212,7 @@ export function buildSeedSessions(now: number): Session[] {
     messages: qa("travel", now - DAY),
   };
 
-  const submittedAt = now - 5 * DAY;
-  const ticket: Ticket = {
-    ticketRef: "REQ-SAMPLE-0042",
-    status: "msc_review_pending",
-    statusLabel: "MSC review pending",
-    system: "ServiceNow (mock)",
-    formType: "nspr",
-    idempotencyKey: "seed-submitted",
-    createdAt: iso(submittedAt),
-  };
-  const submittedBase = readyForReview("nspr", sampleAnswers.nspr, null, submittedAt);
-  const submitted: Session = {
-    ...submittedBase,
-    title: "NSPR request",
-    status: "submitted",
-    messages: [
-      ...submittedBase.messages,
-      { id: newId(), role: "assistant", kind: "ticket", ticket, at: iso(submittedAt + 60_000) },
-    ],
-    draft: submittedBase.draft ? { ...submittedBase.draft, ticket, attempts: 1 } : null,
-  };
+  const submitted = submittedNspr(now, true);
 
   const escalatedAt = now - 6 * DAY;
   const escalation = {

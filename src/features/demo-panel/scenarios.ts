@@ -1,9 +1,17 @@
 import type { ScenarioId } from "@/api/types";
-import { readyForReview, sampleAnswers } from "@/features/sessions/seed";
+import { readyForReview, sampleAnswers, submittedNspr } from "@/features/sessions/seed";
 import { useSessions } from "@/features/sessions/store";
 import { scenarioFixture, seedQuestions } from "@/mocks/fixtures/scenarios";
+import { SAMPLE_TICKET_REF, statusQuestion } from "@/mocks/fixtures/tickets";
 
-export const scenarioList: ReadonlyArray<{ id: ScenarioId; label: string; description: string }> = [
+/** Demo panel entries: the API scenarios plus flows that need no forced fixture. */
+export type DemoScenarioId = ScenarioId | "request-status";
+
+export const scenarioList: ReadonlyArray<{
+  id: DemoScenarioId;
+  label: string;
+  description: string;
+}> = [
   {
     id: "certified-answer",
     label: "Certified answer",
@@ -39,11 +47,25 @@ export const scenarioList: ReadonlyArray<{ id: ScenarioId; label: string; descri
     label: "Submission failure",
     description: "First submit fails. Retry returns one ticket, never a duplicate.",
   },
+  {
+    id: "request-status",
+    label: "Request status",
+    description: "A submitted request: ask for its status and see progress and next steps.",
+  },
 ];
 
 /** Creates a session for the scenario and returns its id. */
-export function startScenario(id: ScenarioId): string {
+export function startScenario(id: DemoScenarioId): string {
   const store = useSessions.getState();
+  if (id === "request-status") {
+    const session = submittedNspr(Date.now(), false);
+    store.insertSession({
+      ...session,
+      title: "NSPR request (status check)",
+      pendingQuestion: statusQuestion(SAMPLE_TICKET_REF),
+    });
+    return session.id;
+  }
   if (id === "po-missing-fields") {
     const session = readyForReview(
       "po",

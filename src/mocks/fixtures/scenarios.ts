@@ -70,7 +70,10 @@ export function worstStatus(list: readonly Source[]): CertificationStatus | null
   return worst;
 }
 
-type Fixture = Omit<AskResponse, "id" | "certificationStatus" | "handoffSummary"> & {
+type Fixture = Omit<
+  AskResponse,
+  "id" | "certificationStatus" | "handoffSummary" | "ticketStatus"
+> & {
   handoff: ((question: string) => string) | null;
 };
 
@@ -236,5 +239,6 @@ export function buildResponse(id: string, fixtureId: FixtureId, question: string
     id,
     certificationStatus: worstStatus(fixture.sources),
     handoffSummary: handoff ? handoff(question) : null,
+    ticketStatus: null,
   };
 }

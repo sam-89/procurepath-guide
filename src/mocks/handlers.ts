@@ -12,6 +12,14 @@ import type {
 import { readDb, reference, resetDb, writeDb } from "./db";
 import { buildResponse, matchFixture, scenarioFixture } from "./fixtures/scenarios";
 import { getSourceById } from "./fixtures/sources";
+import {
+  buildStatusResponse,
+  buildTicketStatus,
+  sampleSubmittedTicket,
+  SAMPLE_TICKET_AGE_MS,
+  SAMPLE_TICKET_REF,
+  statusIntent,
+} from "./fixtures/tickets";
 
 /** Simulated latency in ms. Tests set this to 0. */
 export const mockConfig = { latency: { ask: 700, submit: 1100, other: 350 } };
@@ -20,6 +28,16 @@ let responseCounter = 0;
 
 const isScenario = (value: unknown): value is ScenarioId =>
   typeof value === "string" && value in scenarioFixture;
+
+/** Looks a request up the way a ticketing system would: by its reference. */
+function findTicketStatus(ref: string) {
+  const created = Object.values(readDb().tickets).find((ticket) => ticket.ticketRef === ref);
+  if (created) return buildTicketStatus(created, "queued");
+  if (ref === SAMPLE_TICKET_REF) {
+    return buildTicketStatus(sampleSubmittedTicket(Date.now() - SAMPLE_TICKET_AGE_MS), "in_review");
+  }
+  return null;
+}
 
 /**
  * MSW request handlers: the whole mock backend. Paths use a leading wildcard so
@@ -33,10 +51,22 @@ export const handlers = [
     if (!question) {
       return HttpResponse.json({ message: "Enter a question." }, { status: 400 });
     }
+    responseCounter += 1;
+    const statusRequest = isScenario(body.scenario) ? null : statusIntent(question);
+    if (statusRequest) {
+      const ref = statusRequest.ref ?? body.ticketRef?.toUpperCase() ?? null;
+      return HttpResponse.json(
+        buildStatusResponse(
+          `ans-${Date.now()}-${responseCounter}`,
+          question,
+          ref,
+          ref ? findTicketStatus(ref) : null,
+        ),
+      );
+    }
     const fixtureId = isScenario(body.scenario)
       ? scenarioFixture[body.scenario]
       : matchFixture(question);
-    responseCounter += 1;
     return HttpResponse.json(
       buildResponse(`ans-${Date.now()}-${responseCounter}`, fixtureId, question),
     );

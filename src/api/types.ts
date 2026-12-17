@@ -51,12 +51,17 @@ export interface AskRequest {
   question: string;
   /** Demo only: forces a scenario fixture instead of intent matching. */
   scenario?: ScenarioId;
+  /** Reference of the request raised in this conversation, so "my request" can be resolved. */
+  ticketRef?: string;
 }
 
 export interface AskResponse {
   id: string;
-  /** answer: certified answer shown. refusal: only expired/uncertified content. no_match: nothing certified found. */
-  kind: "answer" | "refusal" | "no_match";
+  /**
+   * answer: certified answer shown. refusal: only expired/uncertified content.
+   * no_match: nothing certified found. status: a request status lookup (not knowledge content).
+   */
+  kind: "answer" | "refusal" | "no_match" | "status";
   intent: string;
   route: RouteInfo;
   /** 0..1 */
@@ -69,6 +74,8 @@ export interface AskResponse {
   refusalReason: string | null;
   handoffSummary: string | null;
   nextAction: NextAction | null;
+  /** Set for kind "status" when the request was found; null when it was not. */
+  ticketStatus: TicketStatus | null;
 }
 
 export type EscalationReason = "user_request" | "expired_content" | "no_certified_answer";
@@ -119,4 +126,31 @@ export interface Ticket {
   formType: FormType;
   idempotencyKey: string;
   createdAt: string;
+}
+
+export type TicketStepState = "done" | "current" | "upcoming";
+
+export interface TicketStatusStep {
+  id: string;
+  label: string;
+  state: TicketStepState;
+  /** ISO date-time the step was reached, or null when it has not happened yet. */
+  at: string | null;
+  note: string;
+}
+
+/** The current state of a submitted request, read from the ticketing system. */
+export interface TicketStatus {
+  ticketRef: string;
+  system: string;
+  formType: FormType;
+  requestType: string;
+  status: "msc_review_pending" | "in_msc_review";
+  statusLabel: string;
+  assignedTo: string;
+  createdAt: string;
+  updatedAt: string;
+  steps: TicketStatusStep[];
+  nextStep: string;
+  expected: string;
 }
