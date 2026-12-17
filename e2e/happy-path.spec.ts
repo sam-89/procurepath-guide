@@ -8,11 +8,10 @@ test("certified answer, guided NSPR intake, confirmation and mock ticket", async
   await expect(
     page.getByRole("heading", { name: "Less searching. More clarity. A better next step." }),
   ).toBeVisible();
+  await expect(page.getByRole("log", { name: "Assistant updates" })).toBeVisible();
   await page.getByRole("button", { name: "Explore demo scenarios" }).click();
   const demoDialog = page.getByRole("dialog", { name: "Demo controls" });
-  await expect(
-    demoDialog.getByText("No backend or live business systems are connected."),
-  ).toBeVisible();
+  await expect(demoDialog).toContainText("No backend or live business systems are connected.");
   await expect(demoDialog.getByRole("button", { name: /Submission failure/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Open the assistant", exact: true }).click();

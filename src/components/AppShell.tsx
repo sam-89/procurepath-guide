@@ -61,6 +61,7 @@ function ClientServices() {
 export function AppShell({ children }: { children: ReactNode }) {
   const [railOpen, setRailOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const setDemoPanelOpen = useUi((state) => state.setDemoPanelOpen);
   const isWelcome = pathname === "/";
 
   useEffect(() => setRailOpen(false), [pathname]);
@@ -130,7 +131,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             variant="ghost"
             size="sm"
             aria-label="Explore demo scenarios"
-            onClick={() => useUi.getState().setDemoPanelOpen(true)}
+            onClick={() => setDemoPanelOpen(true)}
           >
             <Play aria-hidden="true" />
             <span className="hidden sm:inline">Explore demos</span>
